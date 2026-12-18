@@ -176,3 +176,16 @@ SELECT * FROM customers ORDER BY id;
 SELECT * FROM orders ORDER BY id;
 
 SELECT * FROM products ORDER BY id;
+
+
+-- ==========================================
+-- 10. JSONB OPERATIONS
+-- Find Dell products and extract RAM
+-- ==========================================
+
+SELECT
+    id,
+    name,
+    attrs ->> 'ram' AS ram
+FROM products
+WHERE attrs @> '{"brand": "Dell"}'::jsonb;
